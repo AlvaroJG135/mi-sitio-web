@@ -2,73 +2,166 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Documentación del Proyecto</title>
+    <title>Documentación: Publicar una web con GitHub Pages</title>
     <style>
+        :root {
+            --bg: #071022; 
+            --card: #0f1a33;
+            --accent: #4cc9f0;
+            --accent2: #4361ee;
+            --text: #e6e9ef;
+            --muted: #9aa0b5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            background: #f4f4f4;
+            font-family: "Segoe UI", Poppins, sans-serif;
+            background: var(--bg);
+            color: var(--text);
         }
+
         header {
-            background: #4a6cf7;
-            color: white;
-            padding: 20px;
             text-align: center;
+            padding: 50px 20px 20px;
+            animation: fadeIn 1.2s ease;
         }
-        nav {
-            background: #2d3e8b;
-            padding: 10px;
+
+        header h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: var(--accent);
         }
-        nav a {
-            color: white;
-            margin-right: 15px;
-            text-decoration: none;
+
+        header p {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 1.1rem;
         }
-        section {
+
+        main {
+            max-width: 950px;
+            margin: 0 auto;
             padding: 20px;
         }
-        article {
-            background: white;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 0 25px rgba(0,0,0,0.45);
+            animation: floatUp 1s ease;
         }
-        footer {
-            background: #222;
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--accent2);
             color: white;
-            text-align: center;
-            padding: 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 10px;
+            color: var(--accent);
+        }
+
+        h3 {
+            color: var(--accent2);
+            margin-top: 25px;
+        }
+
+        p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        code {
+            background: rgba(255,255,255,0.08);
+            padding: 3px 7px;
+            border-radius: 6px;
+            color: var(--accent);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
+
 <body>
 
 <header>
-    <h1>Mi Documentación Web</h1>
+    <h1>Publicar una web estática con GitHub Pages</h1>
+    <p>Documentación visual del proceso paso a paso</p>
 </header>
 
-<nav>
-    <a href="#">Inicio</a>
-    <a href="#">Proyecto</a>
-    <a href="#">Contacto</a>
-</nav>
+<main>
 
-<section>
-    <article>
-        <h2>Introducción</h2>
-        <p>Esta es la documentación de mi sitio web estático publicado con GitHub Pages.</p>
-    </article>
+    <section class="card">
+        <span class="badge">DOCUMENTACIÓN</span>
+        <h2>Resumen del proceso</h2>
+        <p>
+            Esta página explica cómo crear un repositorio en GitHub, subir un archivo HTML
+            y publicarlo como sitio web estático mediante GitHub Pages.
+        </p>
 
-    <article>
-        <h2>Objetivos</h2>
-        <p>Aprender a crear repositorios, subir archivos y desplegar sitios web estáticos.</p>
-    </article>
-</section>
+        <h3>Pasos detallados</h3>
+        <ol>
+            <li>
+                <strong>Crear el repositorio:</strong>  
+                Entramos en GitHub y pulsamos en <code>New repository</code>. Le añadimos un nombre
+                al proyecto y después pulsamos en <code>Create repository</code>.
+            </li>
 
-<footer>
-    © 2024 - Mi sitio web
-</footer>
+            <li>
+                <strong>Subir la página principal:</strong>  
+                En el repositorio, subimos el archivo HTML pulsando en  
+                <code>Add file → Uploading an existing file</code>.  
+                Seleccionamos el archivo y pulsamos <code>Commit changes</code>.
+            </li>
+
+            <li>
+                <strong>Configurar GitHub Pages:</strong>  
+                Vamos a <code>Settings → Pages</code> y seleccionamos:  
+                - Rama: <code>main</code>  
+                - Carpeta: <code>/(root)</code>  
+                Guardamos los cambios.
+            </li>
+
+            <li>
+                <strong>Visitar la web publicada:</strong>  
+                GitHub genera un enlace donde podemos ver la página funcionando.
+            </li>
+        </ol>
+
+    </section>
+
+</main>
 
 </body>
 </html>
